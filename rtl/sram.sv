@@ -1,7 +1,7 @@
 module sram #(
-	parameter int ADDR_WIDTH = 16, //there's 65,536 unique locations in high bandwidth mmeory (HBM)
-	parameter int DATA_WIDTH = 32, //32-bit register size
-	parameter int ADDR_RANGE = 1 << ADDR_WIDTH //Address range: 2^16 = 65,536 total entries
+    parameter  int ADDR_WIDTH = 16, //16-bit address -> 65,536 unique scratchpad locations
+    parameter  int DATA_WIDTH = 32,
+    localparam int ADDR_RANGE = 1 << ADDR_WIDTH   // <-- changed from parameter
 ) (
 	input logic        		  clk,
 	input logic        		  reset,
